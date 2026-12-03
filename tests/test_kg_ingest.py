@@ -12,9 +12,10 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from scion_sdk.ingest import IngestError, KnowledgeIngest
+from scion_sdk.ingest import AcceptedContract, IngestError, KnowledgeIngest
 
 from legal_peripherals_mcp.kg_ingest import (
+    CONTRACT,
     ingest_documents,
     ingest_ein_application,
     ingest_entities,
@@ -27,6 +28,9 @@ from legal_peripherals_mcp.kg_ingest import (
 class _FakeTransport:
     def __init__(self) -> None:
         self.requests: list[Any] = []
+
+    async def accepted_contract(self, _connector: str) -> AcceptedContract:
+        return AcceptedContract(CONTRACT.digest)
 
     async def source_status(self, connector: str, stream: str) -> Any:
         return SimpleNamespace(

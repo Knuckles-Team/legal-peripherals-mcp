@@ -3,6 +3,7 @@
 import asyncio
 
 import pytest
+from fastmcp import Client
 
 from legal_peripherals_mcp.mcp_server import get_mcp_instance
 
@@ -41,8 +42,12 @@ def test_lookups_are_listed_read_only(monkeypatch):
 def test_statute_coverage_takes_no_arguments_and_lists_sources(monkeypatch):
     mcp, tools = _tools(monkeypatch)
     assert not (tools["legal_list_statute_coverage"].parameters or {}).get("required")
-    result = asyncio.run(mcp.call_tool("legal_list_statute_coverage", {}))
-    coverage = result.structured_content
+
+    async def _call():
+        async with Client(mcp) as client:
+            return await client.call_tool("legal_list_statute_coverage", {})
+
+    coverage = asyncio.run(_call()).structured_content
     assert {"state": "DE", "entity_type": "LLC"} in coverage["specific_rules"]
     assert "voting" in coverage["topics"] and "template" not in coverage["topics"]
     assert "TX" in coverage["states"]

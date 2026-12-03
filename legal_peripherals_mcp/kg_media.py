@@ -21,10 +21,11 @@ from typing import Any
 
 from scion_sdk.ingest import (
     ChangeSet,
-    IngestBinding,
     MediaAsset,
     ingest_changes,
 )
+
+from legal_peripherals_mcp.kg_ingest import CONTRACT
 
 logger = logging.getLogger("legal_peripherals_mcp.kg_media")
 
@@ -32,7 +33,7 @@ _SOURCE = "legal-peripherals-mcp"
 _DOMAIN = "legal"
 
 
-_BINDING = IngestBinding(connector=_SOURCE, stream=_DOMAIN, media_type="document")
+_BINDING = CONTRACT.bind(_SOURCE, _DOMAIN, media_type="document")
 
 
 class _SdkMediaStore:
