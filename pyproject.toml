@@ -15,7 +15,7 @@ classifiers = [
     "Programming Language :: Python :: 3",
 ]
 requires-python = ">=3.12"
-dependencies = [ "scion-sdk[mcp]>=0.14.1,<0.15", "playwright>=1.64.0", "requests>=2.34.2",]
+dependencies = [ "scion-sdk[mcp]>=0.14.1,<0.15", "playwright>=1.65.3", "requests>=2.34.2",]
 [[project.authors]]
 name = "Repository Maintainers"
 email = "maintainers@knuckles.team"
@@ -33,7 +33,7 @@ mcp = [ "scion-sdk[mcp]>=0.14.1,<0.15",]
 # primary path. Without it the tool degrades honestly instead of crashing.
 ontology = [ "rdflib>=7.6.0", ]
 all = [ "scion-sdk[mcp]>=0.14.1,<0.15", "rdflib>=7.6.0",]
-test = [ "pytest-xdist>=3.8.0", "pytest>=9.1.1", "pytest-asyncio>=1.4.0", "pytest-cov>=7.1.0", "rdflib>=7.6.0", ]
+test = [ "pytest-xdist>=3.8.0", "pytest>=9.2.0", "pytest-asyncio>=1.5.0", "pytest-cov>=7.1.0", "rdflib>=7.6.0", ]
 
 [project.scripts]
 legal-peripherals-mcp = "legal_peripherals_mcp.mcp_server:mcp_server"
