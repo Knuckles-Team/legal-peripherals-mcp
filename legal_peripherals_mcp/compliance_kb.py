@@ -53,7 +53,7 @@ def _graph():
     """
     try:
         import rdflib
-    except ImportError as exc:  # pragma: no cover - exercised only without rdflib
+    except ImportError as exc:
         raise ComplianceLookupError(
             "rdflib is not installed; install legal-peripherals-mcp[ontology] "
             "(or [all]) to enable legal_compliance_lookup, or query the "
