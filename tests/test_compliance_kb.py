@@ -11,8 +11,6 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-pytest.importorskip("rdflib")
-
 # `compliance_kb` is pure stdlib + rdflib (no scion_sdk dependency), so it's
 # imported at module level; `mcp_compliance` pulls in scion_sdk for logging,
 # so its import is deferred into the two handler tests below that specifically

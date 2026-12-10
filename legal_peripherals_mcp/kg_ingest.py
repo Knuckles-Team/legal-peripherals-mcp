@@ -312,7 +312,7 @@ def _fetch_opencorporates_companies(
         )
         resp.raise_for_status()
         payload = resp.json()
-    except Exception as e:  # noqa: BLE001 — live fetch is best-effort
+    except Exception as e:  # live fetch is best-effort
         logger.warning("Operation failed: error_type=%s", type(e).__name__)
         return []
     results = (payload.get("results") or {}).get("companies") or []

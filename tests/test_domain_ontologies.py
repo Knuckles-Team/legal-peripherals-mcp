@@ -17,9 +17,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-
-rdflib = pytest.importorskip("rdflib")
-from rdflib.namespace import OWL, RDF  # noqa: E402
+import rdflib
+from rdflib.namespace import OWL, RDF
 
 ONTOLOGY_DIR = (
     Path(__file__).resolve().parent.parent / "legal_peripherals_mcp" / "ontology"
