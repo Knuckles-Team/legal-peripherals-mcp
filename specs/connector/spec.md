@@ -1,5 +1,7 @@
 # CONN-LEGAL-PERIPHERALS-MCP — Read-only operations
 
+Part: conn.security.legal-peripherals-mcp — legal-peripherals-mcp
+
 Owner: legal-peripherals-mcp. Cross-repo IDs: none.
 
 ## Purpose and user stories
