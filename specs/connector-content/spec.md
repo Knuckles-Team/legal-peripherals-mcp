@@ -1,5 +1,7 @@
 # CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT — The connector serves its packaged content
 
+Part: conn.security.legal-peripherals-mcp — legal-peripherals-mcp
+
 Owner: legal-peripherals-mcp. Cross-repo IDs: `SCION-CONNECTOR-CONTROL-R071`, `SCION-CONNECTOR-CONTROL-R073`.
 
 ## Purpose and user stories
