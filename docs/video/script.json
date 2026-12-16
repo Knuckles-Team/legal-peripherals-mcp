@@ -1,0 +1,37 @@
+{
+  "topic": "legal-peripherals-mcp — the connector serves its packaged content",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "A premium Model Context Protocol (MCP) server powered by FastMCP that exposes highly robust tools for automating legal operations and filing compliance."
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "legal-peripherals-mcp serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "start",
+      "source": "README.md",
+      "text": "This server handles state-level Secretary of State (SOS) entities, off-hours compliant IRS Form SS-4 EIN drafting/scheduling, and corporate/LLC charter templates lookup."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Auto-generated — do not edit between the markers below."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Runtime references require an alias-aware launcher such as Arbora."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "CIDR policy through the operator-owned deployment profile."
+    }
+  ]
+}
