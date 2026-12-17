@@ -110,6 +110,12 @@ set:
 | `EINTOOL` | `True` | Register the `draft_ein_form` tool |
 | `STATUTETOOL` | `True` | Register the `lookup_statute_rules` tool |
 | `BYPASS_IRS_FILING_HOURS` | `False` | Bypass the IRS active-hours restriction (development only) |
+| `OPENCORPORATES_API_TOKEN` | _(empty)_ | OpenCorporates token for `sos_entity_lookup`; without it lookups report that no source is configured |
+| `OPENCORPORATES_BASE_URL` | `https://api.opencorporates.com/v0.4` | OpenCorporates API base, overridable for a proxy or self-hosted mirror |
+| `SOS_TIMEOUT_SECONDS` | `30` | Time limit for a Secretary of State lookup |
+| `EIN_TIMEOUT_SECONDS` | `30` | Time limit for an EIN draft |
+| `STATUTE_TIMEOUT_SECONDS` | `30` | Time limit for a statute lookup |
+| `LEGAL_KG_INGEST` | `true` | Ingest looked-up entities and drafted EIN applications into the knowledge graph; set `false` to disable |
 | `LEGAL_PERIPHERALS_BASE_URL` | `http://localhost:8000` | Base URL of the backing legal-peripherals API |
 | `LEGAL_PERIPHERALS_TOKEN` | _(empty)_ | Bearer credential for the backing API |
 | `TLS_PROFILE` / `TLS_PROFILE_REF` | _(system trust)_ | AgentConfig transport profile; verification remains mandatory |
