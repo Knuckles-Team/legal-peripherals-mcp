@@ -6,6 +6,11 @@ Governing spec: [spec.md](spec.md).
 |---|---|---|---|
 | T-001 | `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R001` | `tests/test_default_content_surfaces.py` | The listings include the packaged skills, ontology and prompts. |
 | T-002 | `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R002` | `tests/test_ontology_core_rollup.py`, `tests/test_ontology_one_schema.py` | Every class of every module has a path to a core class, and no core-owned term or old IRI base is declared. |
+| T-003 | `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R004` | `tests/test_agent_rows.py` | The prompt `legal-peripherals-commercial-counsel` has exactly one row and the row names only tools the prompt holds. |
+| T-004 | `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R005` | `tests/test_agent_rows.py` | The prompt `legal-peripherals-compliance-counsel` has exactly one row and the row names only tools the prompt holds. |
+| T-005 | `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R006` | `tests/test_agent_rows.py` | The prompt `legal-peripherals-employment-counsel` has exactly one row and the row names only tools the prompt holds. |
+| T-006 | `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R007` | `tests/test_agent_rows.py` | The prompt `legal-peripherals-formation-specialist` has exactly one row and the row names only tools the prompt holds. |
+| T-007 | `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R008` | `tests/test_agent_rows.py` | The prompt `legal-peripherals-operator` has exactly one row and the row names only tools the prompt holds. |
 
 ## Row test entries
 

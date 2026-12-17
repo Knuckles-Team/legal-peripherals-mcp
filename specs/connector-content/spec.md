@@ -36,11 +36,21 @@ The `legal-peripherals-mcp` server serves its packaged skills, prompts and ontol
 
 - **FR-001**: Default content. Rows: `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R001`.
 - **FR-002**: Ontology rolls up to core. Rows: `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R002`.
+- **FR-003**: Commercial counsel agent. Rows: `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R004`.
+- **FR-004**: Compliance counsel agent. Rows: `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R005`.
+- **FR-005**: Employment counsel agent. Rows: `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R006`.
+- **FR-006**: Formation specialist agent. Rows: `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R007`.
+- **FR-007**: Legal peripherals operator agent. Rows: `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R008`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R001`.
 - **SC-002**: Every packaged ontology class reaches a core class. Rows: `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R002`.
+- **SC-003**: The prompt `legal-peripherals-commercial-counsel` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R004`.
+- **SC-004**: The prompt `legal-peripherals-compliance-counsel` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R005`.
+- **SC-005**: The prompt `legal-peripherals-employment-counsel` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R006`.
+- **SC-006**: The prompt `legal-peripherals-formation-specialist` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R007`.
+- **SC-007**: The prompt `legal-peripherals-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R008`.
 
 ## Assumptions
 
@@ -53,3 +63,8 @@ The `legal-peripherals-mcp` server serves its packaged skills, prompts and ontol
 |---|---|---|---|---|
 | FR-001 | `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
 | FR-002 | `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R002` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+| FR-003 | `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R004` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R005` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
+| FR-007 | `CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-007 | [test-spec.md](test-spec.md) |
