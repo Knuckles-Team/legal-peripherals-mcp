@@ -563,3 +563,11 @@ ROLES = (
     ),
     BusinessRole("commercial-counsel", tasks=("review-a-commercial-contract",)),
 )
+
+#: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
+#: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
+EFFECTS = {
+    "draft_ein_form": "destructive",
+    "legal_ingest_filing_file": "write",
+    "legal_ingest_sos_entities": "write",
+}
