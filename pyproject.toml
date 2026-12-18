@@ -81,6 +81,18 @@ override-dependencies = [
 ]
 
 
+[tool.pipelines]
+# Tool names the connector no longer serves; each points to its successor, which carries the
+# `legal_` prefix of the rest of the connector:
+#   draft_ein_form        -> legal_draft_ein_form
+#   sos_entity_lookup     -> legal_sos_entity_lookup
+#   lookup_statute_rules  -> legal_lookup_statute_rules
+retired-tools = [
+  "draft_ein_form",
+  "sos_entity_lookup",
+  "lookup_statute_rules",
+]
+
 [tool.pipelines.codespell]
 # ND is the North Dakota state abbreviation in the SOS/statute state lists.
 ignore_words = ["nd"]

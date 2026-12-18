@@ -43,7 +43,7 @@ No external API token is required — statutory defaults + templates are served 
 ## Steps
 
 1. Gather `state`, `entity_type`, and `topic` (voting, distributions, management). Verify the state is a two-letter code.
-2. Call `lookup_statute_rules`(state="DE", entity_type="LLC", topic="voting"). Verify the response includes a summary and a template.
+2. Call `legal_lookup_statute_rules`(state="DE", entity_type="LLC", topic="voting"). Verify the response includes a summary and a template.
 3. Check whether the answer is a curated entry or the general fallback. Inspect the working notes with `grep -n "^- " drafts/review-notes.md`. Verify fallbacks are labelled as starting points.
 4. Optionally persist the summary through `legal_peripherals_mcp.kg_ingest.ingest_filing_document`. Verify the document id starts with `legal:document:`.
 
@@ -58,7 +58,7 @@ No external API token is required — statutory defaults + templates are served 
 ## Tools & actions
 | Tool | Purpose |
 |------|---------|
-| `lookup_statute_rules` | Return statutory defaults + a recommended charter template for `state`, `entity_type`, `topic` |
+| `legal_lookup_statute_rules` | Return statutory defaults + a recommended charter template for `state`, `entity_type`, `topic` |
 
 ### Key parameters
 - `state` — two-letter US state/territory code.
@@ -68,11 +68,11 @@ No external API token is required — statutory defaults + templates are served 
 ## Recipes
 Default voting rules + operating-agreement template for a Delaware LLC:
 ```
-lookup_statute_rules(state="DE", entity_type="LLC", topic="voting")
+legal_lookup_statute_rules(state="DE", entity_type="LLC", topic="voting")
 ```
 Default distribution rules for a Wyoming corporation:
 ```
-lookup_statute_rules(state="WY", entity_type="Corporation", topic="distributions")
+legal_lookup_statute_rules(state="WY", entity_type="Corporation", topic="distributions")
 ```
 
 ## Native KG ingestion

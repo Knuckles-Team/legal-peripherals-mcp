@@ -29,7 +29,7 @@ def register_sos_tools(mcp: Any) -> None:
     """Register the Secretary of State entity-lookup tool (tag: sos)."""
 
     @mcp.tool(annotations={**READ_ONLY, "openWorldHint": True})
-    async def sos_entity_lookup(
+    async def legal_sos_entity_lookup(
         state: str, entity_name: str, entity_id: str | None = None, ctx: Any = None
     ) -> str:
         """Perform Secretary of State entity lookup across 50 states (scrapers for TX, DE, WY, NV, resilient fallback for others)."""
@@ -43,7 +43,7 @@ def register_ein_tools(mcp: Any) -> None:
     """Register the IRS EIN drafting/filing tool (tag: ein)."""
 
     @mcp.tool()
-    async def draft_ein_form(
+    async def legal_draft_ein_form(
         legal_name: str,
         trade_name: str = "",
         responsible_party_ssn: str = "",
@@ -80,7 +80,7 @@ def register_statute_tools(mcp: Any) -> None:
     """Register the state statute / charter-template lookup tool (tag: statute)."""
 
     @mcp.tool(annotations={**READ_ONLY, "openWorldHint": False})
-    async def lookup_statute_rules(
+    async def legal_lookup_statute_rules(
         state: str, entity_type: str, topic: str, ctx: Any = None
     ) -> str:
         """Query state statutory default rules and retrieve corporate/LLC charter templates."""

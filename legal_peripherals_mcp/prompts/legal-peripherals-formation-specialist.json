@@ -11,10 +11,10 @@
   "agent": {
     "kind": "business-role",
     "tools": [
-      "sos_entity_lookup",
+      "legal_sos_entity_lookup",
       "legal_ingest_sos_entities",
-      "lookup_statute_rules",
-      "draft_ein_form",
+      "legal_lookup_statute_rules",
+      "legal_draft_ein_form",
       "legal_ingest_filing_file",
       "legal_list_statute_coverage",
       "legal_lookup_sector"
@@ -36,7 +36,7 @@
     },
     "guardrails": {
       "approval_required": [
-        "draft_ein_form"
+        "legal_draft_ein_form"
       ],
       "never": [
         "Submit an EIN application without confirmation of every field",

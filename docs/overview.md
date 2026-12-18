@@ -3,7 +3,7 @@
 The Legal Peripherals MCP package uses FastMCP to expose four domains to LLM agents. It
 never fabricates a record: when a data source is not configured it says so.
 
-1. **Secretary of State (SOS) lookup** (`sos_entity_lookup`):
+1. **Secretary of State (SOS) lookup** (`legal_sos_entity_lookup`):
    - Backed by the OpenCorporates company registry, using the `us_<state>` jurisdiction
      code for any US state or territory.
    - A name search by default, or a direct fetch when a company number (`entity_id`) is given.
@@ -11,7 +11,7 @@ never fabricates a record: when a data source is not configured it says so.
      notice and no record. Entities found are ingested into the knowledge graph
      unless `LEGAL_KG_INGEST=false`.
 
-2. **EIN (Form SS-4) drafting and scheduling** (`draft_ein_form`):
+2. **EIN (Form SS-4) drafting and scheduling** (`legal_draft_ein_form`):
    - Validates the inputs (legal name up to 500 characters, an SS-4 business type such as
      `LLC` or `Corporation`, SSN as `NNN-NN-NNNN`, non-negative employee count) and
      drafts the SS-4 fields as structured text with the SSN masked.
@@ -22,7 +22,7 @@ never fabricates a record: when a data source is not configured it says so.
    - The drafted application is ingested into the knowledge graph unless
      `LEGAL_KG_INGEST=false`.
 
-3. **Statute and charter templates** (`lookup_statute_rules`):
+3. **Statute and charter templates** (`legal_lookup_statute_rules`):
    - Entity types are `LLC` and `Corporation`; the state is any US state or territory code.
    - Specific rules (voting, indemnification, capital contributions) and a charter
      template are bundled for DE (LLC and corporation), TX (LLC and corporation), and WY

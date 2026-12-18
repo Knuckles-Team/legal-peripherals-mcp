@@ -53,7 +53,7 @@ act(
 | Regulations and compliance | Browse regulations, find the ones that apply to a sector or data class, and resolve what a compliance gate requires. | none |
 | Business registries | Look up a business entity in a state Secretary of State registry and load what it finds into the knowledge graph. | `legal_ingest_sos_entities` |
 | State statutes | Find the default statutory rules for a state, entity type and topic, and see which combinations are covered. | none |
-| EIN filing | Draft IRS Form SS-4 for an EIN and schedule the filing for allowed hours, then store a drafted filing file. | `draft_ein_form`, `legal_ingest_filing_file` |
+| EIN filing | Draft IRS Form SS-4 for an EIN and schedule the filing for allowed hours, then store a drafted filing file. | `legal_draft_ein_form`, `legal_ingest_filing_file` |
 
 ## Settings
 

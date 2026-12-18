@@ -44,7 +44,7 @@ Connect via the `mcp-client` skill against the **`legal-peripherals-mcp`** MCP s
 ## Steps
 
 1. Gather the two-letter `state` and the `entity_name`, or an `entity_id` for a direct fetch. Verify the state code is valid.
-2. Search with `sos_entity_lookup`(state, entity_name) or fetch with `sos_entity_lookup`(state, entity_name, entity_id). Verify the result contains a record or an honest not-found notice.
+2. Search with `legal_sos_entity_lookup`(state, entity_name) or fetch with `legal_sos_entity_lookup`(state, entity_name, entity_id). Verify the result contains a record or an honest not-found notice.
 3. Review status, entity type, jurisdiction, incorporation date, and registered address. Verify the `Company Number` matches the entity requested.
 4. To seed the graph, call `legal_ingest_sos_entities`(state, entity_name, limit). Verify the response includes `{"ingested": {...}}` with a nonzero count.
 
@@ -59,7 +59,7 @@ Connect via the `mcp-client` skill against the **`legal-peripherals-mcp`** MCP s
 ## Tools & actions
 | Tool | Purpose |
 |------|---------|
-| `sos_entity_lookup` | Search / fetch a SOS business entity (`state`, `entity_name`, optional `entity_id`) |
+| `legal_sos_entity_lookup` | Search / fetch a SOS business entity (`state`, `entity_name`, optional `entity_id`) |
 | `legal_ingest_sos_entities` | Wire-First: list registry records for `state`+`entity_name` and push them to the KG as `:BusinessEntity` nodes |
 
 ### Key parameters
@@ -71,11 +71,11 @@ Connect via the `mcp-client` skill against the **`legal-peripherals-mcp`** MCP s
 ## Recipes
 Search Delaware for a company by name:
 ```
-sos_entity_lookup(state="DE", entity_name="Acme Holdings")
+legal_sos_entity_lookup(state="DE", entity_name="Acme Holdings")
 ```
 Fetch one Wyoming entity directly by company number:
 ```
-sos_entity_lookup(state="WY", entity_name="Acme Holdings", entity_id="2021-000123456")
+legal_sos_entity_lookup(state="WY", entity_name="Acme Holdings", entity_id="2021-000123456")
 ```
 Ingest the top matches into the knowledge graph (Wire-First):
 ```

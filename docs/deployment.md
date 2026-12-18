@@ -106,11 +106,11 @@ set:
 
 | Var | Default | Meaning |
 |---|---|---|
-| `SOSTOOL` | `True` | Register the `sos_entity_lookup` tool |
-| `EINTOOL` | `True` | Register the `draft_ein_form` tool |
-| `STATUTETOOL` | `True` | Register the `lookup_statute_rules` tool |
+| `SOSTOOL` | `True` | Register the `legal_sos_entity_lookup` tool |
+| `EINTOOL` | `True` | Register the `legal_draft_ein_form` tool |
+| `STATUTETOOL` | `True` | Register the `legal_lookup_statute_rules` tool |
 | `BYPASS_IRS_FILING_HOURS` | `False` | Bypass the IRS active-hours restriction (development only) |
-| `OPENCORPORATES_API_TOKEN` | _(empty)_ | OpenCorporates token for `sos_entity_lookup`; without it lookups report that no source is configured |
+| `OPENCORPORATES_API_TOKEN` | _(empty)_ | OpenCorporates token for `legal_sos_entity_lookup`; without it lookups report that no source is configured |
 | `OPENCORPORATES_BASE_URL` | `https://api.opencorporates.com/v0.4` | OpenCorporates API base, overridable for a proxy or self-hosted mirror |
 | `SOS_TIMEOUT_SECONDS` | `30` | Time limit for a Secretary of State lookup |
 | `EIN_TIMEOUT_SECONDS` | `30` | Time limit for an EIN draft |

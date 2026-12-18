@@ -25,17 +25,17 @@ async def test_mcp_tools_routing():
 
     # Extract registered tools from _components dict values
     tools = {t.name: t for t in mcp._local_provider._components.values()}
-    assert "sos_entity_lookup" in tools
-    assert "draft_ein_form" in tools
-    assert "lookup_statute_rules" in tools
+    assert "legal_sos_entity_lookup" in tools
+    assert "legal_draft_ein_form" in tools
+    assert "legal_lookup_statute_rules" in tools
 
     # Mock context
     mock_ctx = MagicMock()
     mock_ctx.info = AsyncMock()
 
-    # Test sos_entity_lookup for TX — with no API token configured it must
+    # Test legal_sos_entity_lookup for TX — with no API token configured it must
     # report unavailability honestly and fabricate NO record.
-    tx_res = await tools["sos_entity_lookup"].fn(
+    tx_res = await tools["legal_sos_entity_lookup"].fn(
         state="TX", entity_name="Antigravity LLC", ctx=mock_ctx
     )
     assert "TX" in tx_res
@@ -43,14 +43,14 @@ async def test_mcp_tools_routing():
     assert "none was fabricated" in tx_res
 
     # Same honest behavior for a non-primary state.
-    ca_res = await tools["sos_entity_lookup"].fn(
+    ca_res = await tools["legal_sos_entity_lookup"].fn(
         state="CA", entity_name="Antigravity LLC", ctx=mock_ctx
     )
     assert "CA" in ca_res
     assert "unavailable" in ca_res.lower()
 
-    # Test draft_ein_form scheduling or instant filing
-    ein_res = await tools["draft_ein_form"].fn(
+    # Test legal_draft_ein_form scheduling or instant filing
+    ein_res = await tools["legal_draft_ein_form"].fn(
         legal_name="Antigravity LLC",
         trade_name="Antigravity",
         responsible_party_ssn="123-45-6789",
@@ -67,8 +67,8 @@ async def test_mcp_tools_routing():
     assert "Antigravity LLC" in ein_res
     assert "SS-4 draft" in ein_res
 
-    # Test lookup_statute_rules
-    statute_res = await tools["lookup_statute_rules"].fn(
+    # Test legal_lookup_statute_rules
+    statute_res = await tools["legal_lookup_statute_rules"].fn(
         state="DE", entity_type="Corporation", topic="voting", ctx=mock_ctx
     )
     assert "DE" in statute_res

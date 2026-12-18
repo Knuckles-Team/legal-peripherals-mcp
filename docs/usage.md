@@ -12,15 +12,15 @@ toggled by an environment flag (`SOSTOOL`, `EINTOOL`, `STATUTETOOL`).
 
 | Tool | Parameters | Description |
 |---|---|---|
-| `sos_entity_lookup` | `state`, `entity_name`, `entity_id` (optional) | Secretary of State entity lookup across 50 states — optimized scrapers for TX, DE, WY, NV and a resilient fallback for the rest |
-| `draft_ein_form` | `legal_name`, `responsible_party_name`, `business_type`, … | Drafts IRS Form SS-4 and schedules the EIN filing inside the IRS active window (Mon–Fri 7:00 AM – 10:00 PM EST) |
-| `lookup_statute_rules` | `state`, `entity_type`, `topic` | Queries state statutory default rules and retrieves corporate / LLC charter templates |
+| `legal_sos_entity_lookup` | `state`, `entity_name`, `entity_id` (optional) | Secretary of State entity lookup across 50 states — optimized scrapers for TX, DE, WY, NV and a resilient fallback for the rest |
+| `legal_draft_ein_form` | `legal_name`, `responsible_party_name`, `business_type`, … | Drafts IRS Form SS-4 and schedules the EIN filing inside the IRS active window (Mon–Fri 7:00 AM – 10:00 PM EST) |
+| `legal_lookup_statute_rules` | `state`, `entity_type`, `topic` | Queries state statutory default rules and retrieves corporate / LLC charter templates |
 
 Example agent prompts that map onto these tools:
 
-- *"Look up the entity 'Acme Holdings LLC' with the Delaware Secretary of State"* → `sos_entity_lookup`
-- *"Draft an SS-4 EIN application for a new Wyoming LLC named 'Northwind Ventures'"* → `draft_ein_form`
-- *"What are Texas LLC default rules on director voting and indemnification?"* → `lookup_statute_rules`
+- *"Look up the entity 'Acme Holdings LLC' with the Delaware Secretary of State"* → `legal_sos_entity_lookup`
+- *"Draft an SS-4 EIN application for a new Wyoming LLC named 'Northwind Ventures'"* → `legal_draft_ein_form`
+- *"What are Texas LLC default rules on director voting and indemnification?"* → `legal_lookup_statute_rules`
 
 ## As a Python API
 

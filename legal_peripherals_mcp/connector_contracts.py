@@ -14,7 +14,7 @@ CONTRACTS = (
         "look-up-an-entity",
         (
             ToolStep(
-                "sos_entity_lookup",
+                "legal_sos_entity_lookup",
                 params=("state", "entity_name", "entity_id"),
                 result=("status", "entities", "source"),
                 refusals=(
@@ -49,7 +49,7 @@ CONTRACTS = (
         "file-for-an-ein",
         (
             ToolStep(
-                "lookup_statute_rules",
+                "legal_lookup_statute_rules",
                 params=("state", "entity_type", "topic"),
                 result=("rules", "template"),
                 refusals=(
@@ -60,7 +60,7 @@ CONTRACTS = (
                 ),
             ),
             ToolStep(
-                "draft_ein_form",
+                "legal_draft_ein_form",
                 params=(
                     "legal_name",
                     "trade_name",
@@ -107,7 +107,7 @@ CONTRACTS = (
                 result=("states", "entity_types", "topics", "specific_rules"),
             ),
             ToolStep(
-                "lookup_statute_rules",
+                "legal_lookup_statute_rules",
                 params=("state", "entity_type", "topic"),
                 result=("rules", "template"),
                 refusals=(
@@ -123,7 +123,7 @@ CONTRACTS = (
         "track-entity-compliance",
         (
             ToolStep(
-                "sos_entity_lookup",
+                "legal_sos_entity_lookup",
                 params=("state", "entity_name", "entity_id"),
                 result=("status", "entities"),
                 refusals=(
@@ -138,7 +138,7 @@ CONTRACTS = (
                 ),
             ),
             ToolStep(
-                "lookup_statute_rules",
+                "legal_lookup_statute_rules",
                 params=("state", "entity_type", "topic"),
                 result=("rules",),
                 refusals=(
@@ -387,7 +387,7 @@ CONTRACTS = (
 LINKS = (
     SurfaceLink(
         "look-up-an-entity",
-        tools=("sos_entity_lookup", "legal_ingest_sos_entities"),
+        tools=("legal_sos_entity_lookup", "legal_ingest_sos_entities"),
         prompts=(
             "legal-peripherals-operator",
             "legal-peripherals-formation-specialist",
@@ -396,7 +396,7 @@ LINKS = (
     ),
     SurfaceLink(
         "file-for-an-ein",
-        tools=("lookup_statute_rules", "draft_ein_form", "legal_ingest_filing_file"),
+        tools=("legal_lookup_statute_rules", "legal_draft_ein_form", "legal_ingest_filing_file"),
         prompts=(
             "legal-peripherals-operator",
             "legal-peripherals-formation-specialist",
@@ -405,7 +405,7 @@ LINKS = (
     ),
     SurfaceLink(
         "research-a-state-statute",
-        tools=("legal_list_statute_coverage", "lookup_statute_rules"),
+        tools=("legal_list_statute_coverage", "legal_lookup_statute_rules"),
         prompts=(
             "legal-peripherals-operator",
             "legal-peripherals-formation-specialist",
@@ -415,8 +415,8 @@ LINKS = (
     SurfaceLink(
         "track-entity-compliance",
         tools=(
-            "sos_entity_lookup",
-            "lookup_statute_rules",
+            "legal_sos_entity_lookup",
+            "legal_lookup_statute_rules",
             "legal_ingest_sos_entities",
             "legal_lookup_sector",
         ),
@@ -512,7 +512,7 @@ LOCATIONS = (
         "secretary-of-state-records",
         ("BusinessEntity", "Jurisdiction"),
         "OPENCORPORATES_API_TOKEN",
-        "sos_entity_lookup",
+        "legal_sos_entity_lookup",
         route_param="state",
         federation_key="entity_id",
     ),
@@ -520,7 +520,7 @@ LOCATIONS = (
         "state-statute-rules",
         ("Statute", "CharterTemplate"),
         "legal_peripherals_mcp/compliance_kb.py",
-        "lookup_statute_rules",
+        "legal_lookup_statute_rules",
         route_param="state",
     ),
     DataLocation(
@@ -567,7 +567,7 @@ ROLES = (
 #: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
 #: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
 EFFECTS = {
-    "draft_ein_form": "destructive",
+    "legal_draft_ein_form": "destructive",
     "legal_ingest_filing_file": "write",
     "legal_ingest_sos_entities": "write",
 }

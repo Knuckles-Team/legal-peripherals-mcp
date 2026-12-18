@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- Breaking: renamed `draft_ein_form`, `sos_entity_lookup` and `lookup_statute_rules` to `legal_draft_ein_form`, `legal_sos_entity_lookup` and `legal_lookup_statute_rules`, the `legal_` prefix of every other tool. The old names are listed under `[tool.pipelines] retired-tools` and are no longer served.
+
 ## [2.3.8] - 2026-12-03
 
 ### Changed

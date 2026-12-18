@@ -47,17 +47,17 @@ PROFILE = ConnectorProfile(
         ProfilePurpose(
             purpose="Business registries",
             can_do="Look up a business entity in a state Secretary of State registry and load what it finds into the knowledge graph.",
-            tools=("sos_entity_lookup", "legal_ingest_sos_entities"),
+            tools=("legal_sos_entity_lookup", "legal_ingest_sos_entities"),
         ),
         ProfilePurpose(
             purpose="State statutes",
             can_do="Find the default statutory rules for a state, entity type and topic, and see which combinations are covered.",
-            tools=("lookup_statute_rules", "legal_list_statute_coverage"),
+            tools=("legal_lookup_statute_rules", "legal_list_statute_coverage"),
         ),
         ProfilePurpose(
             purpose="EIN filing",
             can_do="Draft IRS Form SS-4 for an EIN and schedule the filing for allowed hours, then store a drafted filing file.",
-            tools=("draft_ein_form", "legal_ingest_filing_file"),
+            tools=("legal_draft_ein_form", "legal_ingest_filing_file"),
         ),
     ),
     settings=(

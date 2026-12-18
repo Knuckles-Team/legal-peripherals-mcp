@@ -43,7 +43,7 @@ Connect via the `mcp-client` skill against the **`legal-peripherals-mcp`** MCP s
 ## Steps
 
 1. Collect the required `legal_name` and a valid `business_type` (LLC, Corporation, S Corporation, Partnership, Sole Proprietor, Trust, Estate, Non-Profit, Church, Government, Other). Verify the type is one of the accepted values.
-2. Call `draft_ein_form`(legal_name, business_type, responsible_party_name, responsible_party_ssn, county_state, reason_for_applying). Verify the draft is returned with the SSN masked.
+2. Call `legal_draft_ein_form`(legal_name, business_type, responsible_party_name, responsible_party_ssn, county_state, reason_for_applying). Verify the draft is returned with the SSN masked.
 3. Read the filing status in the result. Inspect the working notes with `grep -n "^- " drafts/review-notes.md`. Verify it is either filed immediately (Mon-Fri 7:00 AM-10:00 PM ET) or queued for the next window.
 4. Persist the rendered draft with `legal_ingest_filing_file`(file_path="drafts/ein_ss4_draft.txt", filing_type="ss4_ein"). Verify the response reports a blob and a `:MediaAsset`.
 5. Hand the draft to an authorized IRS submission channel. Inspect the working notes with `grep -n "^- " drafts/review-notes.md`. Verify the user confirms transmission, since the tool only drafts and schedules.
@@ -52,14 +52,14 @@ Connect via the `mcp-client` skill against the **`legal-peripherals-mcp`** MCP s
 
 | Failure | Cause | Recovery |
 |---------|-------|----------|
-| Validation error on `business_type` | Value not an accepted SS-4 type | Resubmit `draft_ein_form` with one of the listed accepted values |
+| Validation error on `business_type` | Value not an accepted SS-4 type | Resubmit `legal_draft_ein_form` with one of the listed accepted values |
 | Filing queued unexpectedly | Call made outside IRS hours in `America/New_York` | Leave it queued, or set `BYPASS_IRS_FILING_HOURS=true` only in a test environment |
 | KG ingestion error propagates | Engine or validation failure with `LEGAL_KG_INGEST=true` | Fix the reported engine error, or set `LEGAL_KG_INGEST=false` to draft without ingestion |
 
 ## Tools & actions
 | Tool | Purpose |
 |------|---------|
-| `draft_ein_form` | Draft an SS-4 and schedule its filing per IRS hours |
+| `legal_draft_ein_form` | Draft an SS-4 and schedule its filing per IRS hours |
 | `legal_ingest_filing_file` | Wire-First: store a rendered filing file (e.g. `drafts/ein_ss4_draft.txt`) as a blob + `:MediaAsset` in the KG |
 
 ### Key parameters
@@ -73,7 +73,7 @@ Connect via the `mcp-client` skill against the **`legal-peripherals-mcp`** MCP s
 ## Recipes
 Draft an SS-4 for a new Wyoming LLC:
 ```
-draft_ein_form(legal_name="Acme Holdings LLC", business_type="LLC",
+legal_draft_ein_form(legal_name="Acme Holdings LLC", business_type="LLC",
                responsible_party_name="Jane Doe", responsible_party_ssn="123456789",
                county_state="Laramie, WY", reason_for_applying="Started new business")
 ```
