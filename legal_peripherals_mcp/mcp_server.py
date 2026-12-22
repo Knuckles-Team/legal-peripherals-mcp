@@ -2,9 +2,11 @@
 
 import asyncio
 import sys
-from typing import Any
+from typing import Annotated, Any
 
 from fastmcp.utilities.logging import get_logger
+from mcp.types import ToolAnnotations
+from pydantic import WithJsonSchema
 from scion_sdk.config import load_config
 from scion_sdk.connector import build_server
 from scion_sdk.connector_identity import connector_version
@@ -39,14 +41,29 @@ def register_sos_tools(mcp: Any) -> None:
         )
 
 
+#: The tool writes only to the platform's own graph.
+_OWN_STATE = ToolAnnotations(read_only_hint=False, destructive_hint=False)
+
+#: The number of a responsible party. The text of an argument error repeats the
+#: value, so the server takes every type and the tool itself checks the format.
+PartyNumber = Annotated[
+    Any,
+    WithJsonSchema(
+        {"type": "string", "description": "NNN-NN-NNNN. It is never shown or stored."}
+    ),
+]
+
+
 def register_ein_tools(mcp: Any) -> None:
     """Register the IRS EIN drafting/filing tool (tag: ein)."""
 
-    @mcp.tool()
+    @mcp.tool(annotations=_OWN_STATE)
     async def draft_ein_form(
-        legal_name: str,
+        # Not required by the signature: the error about a missing argument repeats
+        # all the others, also the number. The tool refuses an empty name itself.
+        legal_name: str = "",
         trade_name: str = "",
-        responsible_party_ssn: str = "",
+        responsible_party_ssn: PartyNumber = "",
         responsible_party_name: str = "",
         business_type: str = "LLC",
         mailing_address: str = "",
@@ -102,7 +119,7 @@ def register_statute_tools(mcp: Any) -> None:
 def register_ingest_tools(mcp: Any) -> None:
     """Register Wire-First native KG ingestion tools (tag: ingest)."""
 
-    @mcp.tool()
+    @mcp.tool(annotations=_OWN_STATE)
     async def legal_ingest_sos_entities(
         state: str,
         entity_name: str,
@@ -130,7 +147,7 @@ def register_ingest_tools(mcp: Any) -> None:
         result = await ingest_sos_entities(entities)
         return {"listed": len(entities), "entities": entities, "ingested": result}
 
-    @mcp.tool()
+    @mcp.tool(annotations=_OWN_STATE)
     async def legal_ingest_filing_file(
         file_path: str,
         filing_type: str = "legal_document",

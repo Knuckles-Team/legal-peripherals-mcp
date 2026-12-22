@@ -12,6 +12,10 @@ The `legal-peripherals-mcp` server serves its packaged skills, prompts and ontol
 
 The specs of this repository were read; none owns this capability. This spec states it for this connector only.
 
+## Overlap check
+
+Considered: the other connectors that hold company, contract or compliance records of their own system. None of them serves state registrations or the federal form for an employer number, so this connector does.
+
 ## Scope and interfaces
 
 In scope: the rows of [requirements.md](requirements.md). Out of scope: the SDK modules and the engine, which own the shared capabilities.

@@ -74,6 +74,7 @@ ignore = [ "E402", "E501", "B008", ]
 
 [tool.setuptools.packages.find]
 where = [ ".", ]
+include = [ "legal_peripherals_mcp", "legal_peripherals_mcp.*",]
 
 [tool.uv]
 override-dependencies = [
