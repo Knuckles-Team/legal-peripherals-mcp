@@ -321,6 +321,6 @@ produced by the ein drafting tool. A specialisation of a regulatory filing.""" ;
 
 :appliesForEntity a owl:ObjectProperty ;
     rdfs:label "applies for entity" ;
-    rdfs:comment "Links an EIN application to the business entity it is filed for." ;
+    rdfs:comment "Links the draft of an EIN application to the business entity it is for." ;
     rdfs:domain :EINApplication ;
     rdfs:range :BusinessEntity .
