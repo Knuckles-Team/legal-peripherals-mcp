@@ -90,4 +90,5 @@ ignore_words = ["nd"]
 exempt = ["specs/*", "specs/**/*"]
 
 [tool.pytest.ini_options]
+pythonpath = [ ".",]
 markers = [ "spec(id): bind a test to its owning specification requirement", "concept(id): existing repository concept traceability marker",]
