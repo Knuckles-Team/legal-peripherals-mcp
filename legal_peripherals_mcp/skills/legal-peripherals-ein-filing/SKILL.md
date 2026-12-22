@@ -21,7 +21,7 @@ ET) or queues it for the next valid window.
 
 ## When to use
 - Prepare an EIN application for a new business entity (LLC, corporation, trust, etc.).
-- Produce a review-ready SS-4 draft with responsible-party SSN masked.
+- Produce a review-ready SS-4 draft that shows no digit of the responsible party's SSN.
 - Schedule submission with IRS off-hours compliance.
 
 ## When NOT to use
@@ -43,7 +43,7 @@ Connect via the `mcp-client` skill against the **`legal-peripherals-mcp`** MCP s
 ## Steps
 
 1. Collect the required `legal_name` and a valid `business_type` (LLC, Corporation, S Corporation, Partnership, Sole Proprietor, Trust, Estate, Non-Profit, Church, Government, Other). Verify the type is one of the accepted values.
-2. Call `draft_ein_form`(legal_name, business_type, responsible_party_name, responsible_party_ssn, county_state, reason_for_applying). Verify the draft is returned with the SSN masked.
+2. Call `draft_ein_form`(legal_name, business_type, responsible_party_name, responsible_party_ssn, county_state, reason_for_applying). Verify the draft is returned with the SSN shown as `set`.
 3. Read the filing status in the result. Inspect the working notes with `grep -n "^- " drafts/review-notes.md`. Verify it is either filed immediately (Mon-Fri 7:00 AM-10:00 PM ET) or queued for the next window.
 4. Persist the rendered draft with `legal_ingest_filing_file`(file_path="drafts/ein_ss4_draft.txt", filing_type="ss4_ein"). Verify the response reports a blob and a `:MediaAsset`.
 5. Hand the draft to an authorized IRS submission channel. Inspect the working notes with `grep -n "^- " drafts/review-notes.md`. Verify the user confirms transmission, since the tool only drafts and schedules.
@@ -74,7 +74,7 @@ Connect via the `mcp-client` skill against the **`legal-peripherals-mcp`** MCP s
 Draft an SS-4 for a new Wyoming LLC:
 ```
 draft_ein_form(legal_name="Acme Holdings LLC", business_type="LLC",
-               responsible_party_name="Jane Doe", responsible_party_ssn="123456789",
+               responsible_party_name="Jane Doe", responsible_party_ssn="000-00-0000",
                county_state="Laramie, WY", reason_for_applying="Started new business")
 ```
 Persist a produced draft file as a durable blob in the KG:
@@ -93,7 +93,7 @@ Rendered filing **files** (the `drafts/*.txt` artifacts) are stored as content-a
 **blobs** with a `:MediaAsset` node via `legal_ingest_filing_file`.
 
 ## Gotchas
-- The SSN is always masked (`***-**-1234`) in the rendered draft — never echo a full SSN.
+- The draft says only whether the SSN is `set` or `not set`. No digit of it is returned, stored or logged; write it into the form by hand.
 - Filing status depends on the wall clock in `America/New_York`; use `BYPASS_IRS_FILING_HOURS=true`
   only for tests.
 - When ingestion is enabled, engine, validation, and transaction failures propagate.

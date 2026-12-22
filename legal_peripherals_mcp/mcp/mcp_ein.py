@@ -39,7 +39,7 @@ class EINDraftError(Exception):
 def _validate_ein_inputs(
     legal_name: str,
     business_type: str,
-    responsible_party_ssn: str,
+    responsible_party_ssn: object,
     max_employees: int,
 ) -> None:
     """Validate EIN form inputs.
@@ -58,11 +58,12 @@ def _validate_ein_inputs(
             f"Invalid business type: '{business_type}'. "
             f"Must be one of: {', '.join(sorted(VALID_BUSINESS_TYPES))}."
         )
-    if responsible_party_ssn and not re.match(
-        r"^\d{3}-?\d{2}-?\d{4}$", responsible_party_ssn
+    if responsible_party_ssn and not (
+        isinstance(responsible_party_ssn, str)
+        and re.fullmatch(r"\d{3}-?\d{2}-?\d{4}", responsible_party_ssn)
     ):
         raise EINDraftError(
-            f"Invalid SSN format: '{responsible_party_ssn}'. Expected NNN-NN-NNNN."
+            "Invalid format of the responsible party's number. Expected NNN-NN-NNNN."
         )
     if max_employees < 0:
         raise EINDraftError(f"max_employees must be >= 0, got {max_employees}.")
@@ -182,12 +183,9 @@ async def _do_ein_draft(
             f"Form SS-4 drafting request for {legal_name}. Active hours check: {active} (bypass: {bypass})"
         )
 
-    # Mask SSN in output for security
-    ssn_display = (
-        f"***-**-{responsible_party_ssn[-4:]}"
-        if responsible_party_ssn and len(responsible_party_ssn) >= 4
-        else "N/A"
-    )
+    # No digit of the number leaves this function: not in the answer, not in the
+    # stored draft and not in a log.
+    ssn_display = "set" if responsible_party_ssn else "not set"
 
     # Generate draft content
     draft_pdf_info = (

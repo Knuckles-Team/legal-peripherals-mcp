@@ -53,7 +53,7 @@ async def test_mcp_tools_routing():
     ein_res = await tools["draft_ein_form"].fn(
         legal_name="Antigravity LLC",
         trade_name="Antigravity",
-        responsible_party_ssn="123-45-6789",
+        responsible_party_ssn="000-00-0000",
         responsible_party_name="John Doe",
         business_type="LLC",
         mailing_address="123 Main St, Austin, TX 78701",

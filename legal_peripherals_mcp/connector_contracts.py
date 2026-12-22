@@ -563,3 +563,10 @@ ROLES = (
     ),
     BusinessRole("commercial-counsel", tasks=("review-a-commercial-contract",)),
 )
+
+#: The effect of each tool that writes to the platform's own graph.
+EFFECTS = {
+    "draft_ein_form": "write",
+    "legal_ingest_filing_file": "write",
+    "legal_ingest_sos_entities": "write",
+}
