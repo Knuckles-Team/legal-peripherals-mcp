@@ -20,6 +20,26 @@ Considered: the other connectors that hold company, contract or compliance recor
 
 In scope: the rows of [requirements.md](requirements.md). Out of scope: the SDK modules and the engine, which own the shared capabilities.
 
+## Cross-connector use cases
+
+### CQ-1 — Which customers with an open invoice are no longer registered?
+
+Classes: `BusinessEntity` here, `SalesInvoice` from `erpnext-agent`.
+
+- Join keys: the registered `name` of the entity and the customer name on the invoice.
+- OWL: `BusinessEntity` is declared a subclass of the core `LegalEntity` class; the invoice names its customer.
+- SHACL: an entity has one name and at most one `registryStatus`.
+- UQL: match invoices whose customer has the name of an entity with a dissolved or inactive `registryStatus` and return the invoices with the entities.
+
+### CQ-2 — Which privacy risks belong to a supplier, and where is that supplier registered?
+
+Classes: `BusinessEntity` and `Jurisdiction` here, `Risk` from `onetrust-api`.
+
+- Join keys: the registered `name` of the entity and the risk's `serviceRef` field, when it names the supplier.
+- OWL: `incorporatedIn` links the entity to its `Jurisdiction`.
+- SHACL: an entity is registered in at most one jurisdiction.
+- UQL: match risks whose reference has the name of an entity and return the risks with the entity and its jurisdiction.
+
 ## User Scenarios & Testing
 
 ### User Story 1 - The connector serves its packaged content (Priority: P1)
