@@ -40,6 +40,15 @@ Classes: `BusinessEntity` and `Jurisdiction` here, `Risk` from `onetrust-api`.
 - SHACL: an entity is registered in at most one jurisdiction.
 - UQL: match risks whose reference has the name of an entity and return the risks with the entity and its jurisdiction.
 
+### CQ-3 — Which obligations have a control that a risk assessment covers?
+
+Classes: `Obligation` here, `RiskAssessment` and `Control` from `ciso-assistant-api`.
+
+- Join keys: the name of the control that this package attaches to the obligation and the name of the control under assessment.
+- OWL: both packages describe the control as a `Control`.
+- SHACL: an obligation names each control at most once.
+- UQL: match obligations whose control has the name of an assessed control and return the obligations with the assessments.
+
 ## User Scenarios & Testing
 
 ### User Story 1 - The connector serves its packaged content (Priority: P1)
