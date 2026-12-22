@@ -1,8 +1,7 @@
 # legal-peripherals-mcp
 
 Legal compliance automation **API + MCP Server** for the scion-sdk ecosystem
-— Secretary of State entity lookups, IRS Form SS-4 (EIN) drafting with off-hours
-filing compliance, and corporate / LLC statute and charter templates.
+— Secretary of State entity lookups, IRS Form SS-4 (EIN) drafts, and corporate / LLC statute and charter templates.
 
 !!! info "Official documentation"
     This site is the canonical reference for `legal-peripherals-mcp`, maintained
@@ -21,9 +20,8 @@ deterministic MCP tools an agent can call. It provides:
 - **Secretary of State crawlers** — Playwright-driven business entity lookups across
   all 50 states, with optimized scrapers for Texas, Delaware, Wyoming, and Nevada and
   a resilient fallback for the remainder.
-- **IRS EIN (Form SS-4) drafting** — structured SS-4 preparation that schedules
-  filings inside the IRS active window (Mon–Fri 7:00 AM – 10:00 PM EST) and queues
-  off-hours requests.
+- **IRS EIN (Form SS-4) drafting** — a structured SS-4 draft. Nothing is sent to
+  the IRS: a person files the application.
 - **Statute catalog & charter templates** — programmatic lookup of state statutory
   default rules and corporate / LLC charter templates.
 

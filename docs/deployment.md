@@ -109,7 +109,6 @@ set:
 | `SOSTOOL` | `True` | Register the `sos_entity_lookup` tool |
 | `EINTOOL` | `True` | Register the `draft_ein_form` tool |
 | `STATUTETOOL` | `True` | Register the `lookup_statute_rules` tool |
-| `BYPASS_IRS_FILING_HOURS` | `False` | Bypass the IRS active-hours restriction (development only) |
 | `LEGAL_PERIPHERALS_BASE_URL` | `http://localhost:8000` | Base URL of the backing legal-peripherals API |
 | `LEGAL_PERIPHERALS_TOKEN` | _(empty)_ | Bearer credential for the backing API |
 | `TLS_PROFILE` / `TLS_PROFILE_REF` | _(system trust)_ | AgentConfig transport profile; verification remains mandatory |

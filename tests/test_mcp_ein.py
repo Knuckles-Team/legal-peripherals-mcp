@@ -1,4 +1,3 @@
-import os
 import zoneinfo
 from datetime import datetime
 from unittest.mock import AsyncMock, MagicMock, patch
@@ -68,13 +67,14 @@ async def test_handle_ein_draft_active_hours():
             )
             assert "Test LLC" in res
             assert "Jane Doe" in res
-            assert "FILING IMMEDIATELY" in res
+            assert "DRAFT, NOT FILED" in res
+            assert "open now" in res
 
 
 @pytest.mark.concept("LEGAL-002")
 @pytest.mark.asyncio
 async def test_handle_ein_draft_off_hours():
-    """Verify EIN queuing behavior when filing is off-hours."""
+    """The draft names the time when the IRS takes online applications again."""
     mock_ctx = MagicMock()
     mock_ctx.info = AsyncMock()
 
@@ -93,24 +93,30 @@ async def test_handle_ein_draft_off_hours():
                 ctx=mock_ctx,
             )
             assert "Test LLC" in res
-            assert "QUEUED FOR SCHEDULING" in res
+            assert "DRAFT, NOT FILED" in res
+            assert "closed, opens at 2026-05-28T07:00:00-04:00" in res
 
 
-@pytest.mark.concept("LEGAL-002")
+# spec: CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R005
+@pytest.mark.spec("CONN-LEGAL-PERIPHERALS-MCP-CONNECTOR-CONTENT-R005")
 @pytest.mark.asyncio
-async def test_handle_ein_draft_bypass_override():
-    """Verify BYPASS_IRS_FILING_HOURS=True override works perfectly."""
-    mock_ctx = MagicMock()
-    mock_ctx.info = AsyncMock()
+@pytest.mark.parametrize("open_now", [True, False])
+async def test_a_draft_never_claims_a_filing(monkeypatch, open_now):
+    """The answer and the stored draft say that nothing was sent."""
+    stored = []
 
-    off_hours_now = datetime(2026, 5, 27, 23, 0, 0, tzinfo=zoneinfo.ZoneInfo("UTC"))
+    async def store(legal_name, **fields):
+        stored.append(fields)
 
-    with patch.dict(os.environ, {"BYPASS_IRS_FILING_HOURS": "True"}):
-        with patch("legal_peripherals_mcp.mcp.mcp_ein.datetime") as mock_datetime:
-            mock_datetime.now.return_value = off_hours_now
-            with patch(
-                "legal_peripherals_mcp.mcp.mcp_ein.is_irs_active", return_value=False
-            ):
-                res = await handle_ein_draft(legal_name="Test LLC", ctx=mock_ctx)
-                assert "Test LLC" in res
-                assert "FILING IMMEDIATELY" in res
+    monkeypatch.setenv("LEGAL_KG_INGEST", "true")
+    monkeypatch.setattr("legal_peripherals_mcp.kg_ingest.ingest_ein_application", store)
+    monkeypatch.setattr(
+        "legal_peripherals_mcp.mcp.mcp_ein.is_irs_active", lambda _now: open_now
+    )
+    res = await handle_ein_draft(legal_name="Test LLC")
+    assert "Status: DRAFT, NOT FILED" in res
+    assert "Nothing was sent to the IRS. A person must file this application." in res
+    assert [fields["filing_status"] for fields in stored] == ["draft"]
+    assert stored[0]["draft_text"] == res
+    for claim in ("FILING IMMEDIATELY", "QUEUED", "Submit", "Scheduled"):
+        assert claim not in res

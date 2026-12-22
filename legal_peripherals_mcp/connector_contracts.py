@@ -46,7 +46,7 @@ CONTRACTS = (
         ),
     ),
     ToolUseContract(
-        "file-for-an-ein",
+        "draft-an-ein-application",
         (
             ToolStep(
                 "lookup_statute_rules",
@@ -73,12 +73,8 @@ CONTRACTS = (
                     "max_employees",
                     "closing_month_tax_year",
                 ),
-                result=("draft", "scheduled_at", "status"),
+                result=("draft", "status"),
                 refusals=(
-                    Refusal(
-                        "OUTSIDE_FILING_HOURS",
-                        "the IRS online EIN window (Mon-Fri 7:00-22:00 Eastern) is closed, the filing is scheduled instead",
-                    ),
                     Refusal(
                         "CONFIRMATION_REQUIRED",
                         "the user has not confirmed every field",
@@ -395,7 +391,7 @@ LINKS = (
         skills=("legal-peripherals-entity-lookup",),
     ),
     SurfaceLink(
-        "file-for-an-ein",
+        "draft-an-ein-application",
         tools=("lookup_statute_rules", "draft_ein_form", "legal_ingest_filing_file"),
         prompts=(
             "legal-peripherals-operator",
@@ -544,7 +540,7 @@ ROLES = (
         "formation-specialist",
         tasks=(
             "look-up-an-entity",
-            "file-for-an-ein",
+            "draft-an-ein-application",
             "research-a-state-statute",
             "track-entity-compliance",
         ),
