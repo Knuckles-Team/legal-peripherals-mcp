@@ -12,6 +12,5 @@ Document Type: SS-4 draft
 10. Closing Month of Tax Year: December
 
 ----------------------------------------
-Filing Status: FILING IMMEDIATELY
-Filing Timestamp: 2026-05-25T19:15:53.196763-04:00
-Filing Mode: Active Hours Direct Electronic Submit.
+Status: DRAFT, NOT FILED
+Nothing was sent to the IRS. A person must file this application.

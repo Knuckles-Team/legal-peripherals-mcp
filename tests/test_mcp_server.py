@@ -49,7 +49,7 @@ async def test_mcp_tools_routing():
     assert "CA" in ca_res
     assert "unavailable" in ca_res.lower()
 
-    # Test draft_ein_form scheduling or instant filing
+    # Test draft_ein_form
     ein_res = await tools["draft_ein_form"].fn(
         legal_name="Antigravity LLC",
         trade_name="Antigravity",

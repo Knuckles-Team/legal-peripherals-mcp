@@ -13,7 +13,7 @@ toggled by an environment flag (`SOSTOOL`, `EINTOOL`, `STATUTETOOL`).
 | Tool | Parameters | Description |
 |---|---|---|
 | `sos_entity_lookup` | `state`, `entity_name`, `entity_id` (optional) | Secretary of State entity lookup across 50 states — optimized scrapers for TX, DE, WY, NV and a resilient fallback for the rest |
-| `draft_ein_form` | `legal_name`, `responsible_party_name`, `business_type`, … | Drafts IRS Form SS-4 and schedules the EIN filing inside the IRS active window (Mon–Fri 7:00 AM – 10:00 PM EST) |
+| `draft_ein_form` | `legal_name`, `responsible_party_name`, `business_type`, … | Drafts IRS Form SS-4. Nothing is sent to the IRS: a person files the application |
 | `lookup_statute_rules` | `state`, `entity_type`, `topic` | Queries state statutory default rules and retrieves corporate / LLC charter templates |
 
 Example agent prompts that map onto these tools:

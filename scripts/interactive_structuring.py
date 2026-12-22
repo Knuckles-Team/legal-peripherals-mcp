@@ -670,7 +670,7 @@ async def _draft_ein_application(
         )
         return None
 
-    print_section("PHASE 4: IRS Form SS-4 EIN Drafting & Scheduling")
+    print_section("PHASE 4: IRS Form SS-4 EIN Draft")
 
     if path == 4:
         print(
@@ -701,7 +701,7 @@ async def _draft_ein_application(
             reason_for_applying="Started new business (Solely owned by Trust)",
         )
 
-    print(f"{GREEN}EIN Draft & Schedule Response:{RESET}\n{ein_result}\n")
+    print(f"{GREEN}EIN Draft:{RESET}\n{ein_result}\n")
 
     ein_file = os.path.join(drafts_dir, "ein_ss4_draft.txt")
     with open(ein_file, "w") as f:

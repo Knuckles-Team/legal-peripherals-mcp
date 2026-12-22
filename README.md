@@ -28,7 +28,7 @@
 
 ## Overview
 
-A premium Model Context Protocol (MCP) server powered by **FastMCP** that exposes highly robust tools for automating legal operations and filing compliance. This server handles state-level Secretary of State (SOS) entities, off-hours compliant IRS Form SS-4 EIN drafting/scheduling, and corporate/LLC charter templates lookup.
+A premium Model Context Protocol (MCP) server powered by **FastMCP** that exposes highly robust tools for automating legal operations and filing compliance. This server handles state-level Secretary of State (SOS) entities, IRS Form SS-4 EIN drafts (nothing is sent to the IRS), and corporate/LLC charter templates lookup.
 
 ---
 
@@ -60,10 +60,9 @@ graph TD
         SOS -->|LLM Fallback| FB[Resilient Fallback Scraper]
     end
 
-    subgraph IRS Filing Layer
-        EIN -->|Check EST Time| activeCheck{"Is Monday-Friday<br/>7:00 AM - 10:00 PM EST?"}
-        activeCheck -->|Yes / Override| fileNow[FILING IMMEDIATELY]
-        activeCheck -->|No| queueLater[QUEUED FOR SCHEDULING]
+    subgraph EIN Draft
+        EIN --> draft["SS-4 draft, not filed"]
+        draft --> person[A person files it with the IRS]
     end
 
     subgraph Statute Knowledge
@@ -88,7 +87,7 @@ Auto-generated — do not edit between the markers below.
 
 | MCP Tool | Toggle Env Var | Description |
 |----------|----------------|-------------|
-| `draft_ein_form` | `EINTOOL` | Draft IRS Form SS-4 and schedule EIN filing with off-hours compliance (Mon-Fri 7:00 AM - 10:00 PM EST). |
+| `draft_ein_form` | `EINTOOL` | Draft IRS Form SS-4, the application for an EIN. Nothing is sent to the IRS: a person files the application. |
 | the compliance lookup tools (`legal_list_compliance_domains`, `legal_list_regulations`, `legal_get_regulation`, `legal_lookup_sector`, `legal_lookup_data_class`, `legal_gate_requirements`) | `COMPLIANCETOOL` | Query the bundled compliance + domain ontology suite (KG-native, no external API). |
 | `legal_ingest_filing_file` | `INGESTTOOL` | Store a drafted filing file (e.g. drafts/*.txt) as a blob + :MediaAsset in the KG. |
 | `legal_ingest_sos_entities` | `INGESTTOOL` | Look up Secretary-of-State business entities and ingest them into the KG. |
@@ -135,7 +134,6 @@ _6 action-routed tool(s) · 2 verbose 1:1 tool(s). Each is enabled unless its `<
       ],
       "env": {
         "MCP_TOOL_MODE": "intent",
-        "BYPASS_IRS_FILING_HOURS": "False",
         "COMPLIANCETOOL": "True",
         "EINTOOL": "True",
         "EIN_TIMEOUT_SECONDS": "30",
@@ -176,7 +174,6 @@ own runtime secret boundary.
         "HOST": "127.0.0.1",
         "PORT": "8000",
         "MCP_TOOL_MODE": "intent",
-        "BYPASS_IRS_FILING_HOURS": "False",
         "COMPLIANCETOOL": "True",
         "EINTOOL": "True",
         "EIN_TIMEOUT_SECONDS": "30",
@@ -216,7 +213,6 @@ docker run -i --rm \
   --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m \
   -e TRANSPORT=stdio \
   -e MCP_TOOL_MODE=intent \
-  -e BYPASS_IRS_FILING_HOURS=False \
   -e COMPLIANCETOOL=True \
   -e EINTOOL=True \
   -e EIN_TIMEOUT_SECONDS=30 \
@@ -266,7 +262,6 @@ the detailed transport contract.
 | `EINTOOL` | `True` |  |
 | `STATUTETOOL` | `True` |  |
 | `COMPLIANCETOOL` | `True` |  |
-| `BYPASS_IRS_FILING_HOURS` | `False` | IRS EIN API hours simulation override (optional, True to bypass hours restriction in dev) |
 | `EIN_TIMEOUT_SECONDS` | `30` | EIN draft request timeout in seconds |
 | `SOS_TIMEOUT_SECONDS` | `30` | Secretary of State entity lookup (OpenCorporates company registry) |
 | `OPENCORPORATES_API_TOKEN` | secret-injected |  |

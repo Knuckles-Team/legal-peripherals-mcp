@@ -39,13 +39,13 @@
         "draft_ein_form"
       ],
       "never": [
-        "Submit an EIN application without confirmation of every field",
+        "State or suggest that an EIN application was filed",
         "Report an entity record the lookup did not return"
       ]
     },
     "outputs": [
       "Entity records with their source",
-      "A drafted SS-4 and its scheduled filing time"
+      "A drafted SS-4 that the user files"
     ],
     "business_role": "formation-specialist"
   }

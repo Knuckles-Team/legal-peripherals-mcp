@@ -1,4 +1,4 @@
-"""CONCEPT:LP-OS.governance.legal-2 Form SS-4 EIN preparer and off-hours filing scheduler."""
+"""CONCEPT:LP-OS.governance.legal-2 Form SS-4 EIN draft. The tool files nothing."""
 
 import asyncio
 import logging
@@ -70,7 +70,7 @@ def _validate_ein_inputs(
 
 
 def is_irs_active(dt: datetime) -> bool:
-    """Check if the current time is within active IRS filing hours (Mon-Fri 7:00 AM - 10:00 PM EST)."""
+    """Check if the IRS takes online applications at the time (Mon-Fri 7:00 AM - 10:00 PM EST)."""
     # Convert to US/Eastern timezone
     eastern = zoneinfo.ZoneInfo("America/New_York")
     dt_est = dt.astimezone(eastern)
@@ -88,7 +88,7 @@ def is_irs_active(dt: datetime) -> bool:
 
 
 def get_next_filing_time(dt: datetime) -> datetime:
-    """Calculate the next active IRS filing hour timestamp."""
+    """Calculate when the IRS takes online applications again."""
     eastern = zoneinfo.ZoneInfo("America/New_York")
     dt_est = dt.astimezone(eastern)
 
@@ -120,7 +120,7 @@ async def handle_ein_draft(
     client=None,
     ctx=None,
 ) -> str:
-    """Draft IRS Form SS-4 and schedule filing based on IRS operational hours."""
+    """Draft IRS Form SS-4. Nothing is sent: a person files the application."""
     # Input validation
     try:
         _validate_ein_inputs(
@@ -174,14 +174,8 @@ async def _do_ein_draft(
     now = datetime.now(zoneinfo.ZoneInfo("UTC"))
     active = is_irs_active(now)
 
-    bypass = to_boolean(os.getenv("BYPASS_IRS_FILING_HOURS", "False"))
-    if bypass:
-        active = True
-
     if ctx:
-        await ctx.info(
-            f"Form SS-4 drafting request for {legal_name}. Active hours check: {active} (bypass: {bypass})"
-        )
+        await ctx.info(f"Form SS-4 draft for {legal_name}. Nothing is sent to the IRS.")
 
     # No digit of the number leaves this function: not in the answer, not in the
     # stored draft and not in a log.
@@ -203,19 +197,16 @@ async def _do_ein_draft(
         f"10. Closing Month of Tax Year: {closing_month_tax_year}\n"
     )
 
-    if active:
-        status_msg = (
-            f"Filing Status: FILING IMMEDIATELY\n"
-            f"Filing Timestamp: {now.astimezone(zoneinfo.ZoneInfo('America/New_York')).isoformat()}\n"
-            f"Filing Mode: Active Hours Direct Electronic Submit."
-        )
-    else:
-        next_time = get_next_filing_time(now)
-        status_msg = (
-            f"Filing Status: QUEUED FOR SCHEDULING (IRS Off-Hours Compliance)\n"
-            f"Scheduled Filing Time: {next_time.isoformat()}\n"
-            f"Filing Mode: Off-Hours Deferred Queue."
-        )
+    window = (
+        "open now"
+        if active
+        else f"closed, opens at {get_next_filing_time(now).isoformat()}"
+    )
+    status_msg = (
+        "Status: DRAFT, NOT FILED\n"
+        "Nothing was sent to the IRS. A person must file this application.\n"
+        f"IRS online application (Mon-Fri 7:00-22:00 Eastern): {window}"
+    )
 
     rendered = (
         f"{draft_pdf_info}\n----------------------------------------\n{status_msg}"
@@ -227,7 +218,7 @@ async def _do_ein_draft(
         county_state=county_state,
         reason_for_applying=reason_for_applying,
         closing_month_tax_year=closing_month_tax_year,
-        filing_status="filed" if active else "queued",
+        filing_status="draft",
         draft_text=rendered,
     )
     return rendered

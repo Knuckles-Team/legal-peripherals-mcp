@@ -55,7 +55,7 @@ PartyNumber = Annotated[
 
 
 def register_ein_tools(mcp: Any) -> None:
-    """Register the IRS EIN drafting/filing tool (tag: ein)."""
+    """Register the IRS EIN drafting tool (tag: ein)."""
 
     @mcp.tool(annotations=_OWN_STATE)
     async def draft_ein_form(
@@ -74,7 +74,7 @@ def register_ein_tools(mcp: Any) -> None:
         closing_month_tax_year: str = "December",
         ctx: Any = None,
     ) -> str:
-        """Draft IRS Form SS-4 and schedule EIN filing with off-hours compliance (Mon-Fri 7:00 AM - 10:00 PM EST)."""
+        """Draft IRS Form SS-4, the application for an EIN. Nothing is sent to the IRS: a person files the application."""
         client = get_client()
         return await handle_ein_draft(
             legal_name=legal_name,
